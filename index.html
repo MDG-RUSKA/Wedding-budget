@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Смета">
-<meta name="description" content="Свадебная смета Данила и Олеси — 08.08.2027">
-<title>Данил и Олеся · свадебная смета</title>
+<meta name="description" content="Свадебная смета Олеси и Данила — 08.08.2027">
+<title>Олеся и Данил · свадебная смета</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B3327'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='26' fill='%23D8C096' text-anchor='middle'%3E%D0%94%D0%9E%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -124,8 +124,13 @@ button{font-family:inherit}
   white-space:nowrap;
 }
 .icon-btn{
-  display:grid;
-  place-items:center;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  line-height:0;
+  -webkit-appearance:none;
+  appearance:none;
   width:38px;
   height:38px;
   flex:none;
@@ -136,7 +141,9 @@ button{font-family:inherit}
   cursor:pointer;
   transition:background .2s,border-color .2s,color .2s;
   touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
+.icon-btn svg{display:block}
 .icon-btn:hover{background:#fff;border-color:rgba(173,135,74,.45);color:var(--gold)}
 .icon-btn-sm{width:32px;height:32px;background:transparent}
 .icon-btn-sm svg{width:16px;height:16px}
@@ -630,7 +637,6 @@ body[data-mode="phone"] .fab span{display:none}
   box-shadow:0 -26px 60px -22px rgba(10,20,14,.6);
   transform:translate(-50%,104%);
   transition:transform .42s cubic-bezier(.32,.72,0,1);
-  padding-bottom:env(safe-area-inset-bottom);
 }
 .sheet.open{transform:translate(-50%,0)}
 .sheet-grab{
@@ -1133,11 +1139,14 @@ body[data-mode="desktop"] .sheet-head{padding-top:20px}
 /* ---------- узкие экраны ---------- */
 @media (max-width:620px){
   :root{--pad:0px}
-  body{background:var(--cream)}
+  html,body{height:100%}
+  body{background:var(--cream);overscroll-behavior:none}
   .frame{
+    position:fixed;
+    inset:0;
     width:100%;
-    height:100vh;
-    height:100dvh;
+    height:auto;
+    max-height:none;
     border-radius:0;
     box-shadow:none;
   }
@@ -1169,9 +1178,9 @@ body[data-mode="desktop"] .sheet-head{padding-top:20px}
 <div class="splash" id="splash">
   <div class="splash-frame"></div>
   <div class="splash-inner">
-    <div class="monogram"><span>Д<i>&amp;</i>О</span></div>
+    <div class="monogram"><span>О<i>&amp;</i>Д</span></div>
     <p class="splash-kicker">Свадебная смета</p>
-    <h1 class="splash-names">Данил <i>&amp;</i> Олеся</h1>
+    <h1 class="splash-names">Олеся <i>&amp;</i> Данил</h1>
     <div class="splash-rule"><span></span><i></i><span></span></div>
     <p class="splash-date">08 · 08 · 2027</p>
     <p class="splash-count" id="splashCount">до торжества</p>
@@ -1182,7 +1191,7 @@ body[data-mode="desktop"] .sheet-head{padding-top:20px}
 <div class="frame">
   <header class="topbar">
     <div class="brand">
-      <span class="brand-mark">Д <em>&amp;</em> О</span>
+      <span class="brand-mark">О <em>&amp;</em> Д</span>
       <span class="brand-date">08.08.2027</span>
     </div>
     <button class="icon-btn" id="settingsBtn" type="button" aria-label="Настройки">
@@ -1323,8 +1332,8 @@ body[data-mode="desktop"] .sheet-head{padding-top:20px}
       <span>Чья трата</span>
       <div class="seg" id="ownerSeg">
         <button type="button" data-owner="shared" class="active">Общая</button>
-        <button type="button" data-owner="danil">Данил</button>
         <button type="button" data-owner="olesya">Олеся</button>
+        <button type="button" data-owner="danil">Данил</button>
       </div>
     </div>
 
@@ -1681,7 +1690,7 @@ function renderStats(){
     ? 'до свадьбы ' + days + ' ' + plural(days, ['день', 'дня', 'дней'])
     : 'свадьба состоялась';
 
-  $('statOwners').innerHTML = ['shared', 'danil', 'olesya'].map(key => {
+  $('statOwners').innerHTML = ['shared', 'olesya', 'danil'].map(key => {
     const o = s.owners[key];
     const m = OWNER[key];
     return '<div class="owner-card" style="--c:' + m.color + ';--cs:' + m.soft + ';--cl:' + m.line + '">' +
